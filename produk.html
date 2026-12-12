@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Produk - SportPro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="produk">
+<header class="site-header">
+  <div class="brand">Sport<span>Pro</span></div>
+  <small>Toko Perlengkapan Olahraga</small>
+  <nav aria-label="Menu utama">
+    <a href="index.html" >Dashboard</a>
+    <a href="produk.html" class="active">Produk &amp; Stok</a>
+    <a href="transaksi.html" >Transaksi &amp; Laporan</a>
+  </nav>
+</header>
+<main>
+  <h1>Produk &amp; Stok</h1>
+  <section class="panel" aria-labelledby="judulForm">
+    <h2 id="judulForm">Tambah produk</h2>
+    <form id="formProduk" novalidate>
+      <input type="hidden" id="pId">
+      <label>Nama produk <input id="pNama" type="text" placeholder="Bola futsal"></label>
+      <label>Kategori
+        <select id="pKategori">
+          <option value="">-- pilih --</option>
+          <option>Sepak Bola &amp; Futsal</option><option>Bulu Tangkis</option>
+          <option>Basket</option><option>Gym &amp; Fitness</option><option>Lari &amp; Apparel</option>
+        </select>
+      </label>
+      <label>Harga (Rp) <input id="pHarga" type="number" min="0" placeholder="150000"></label>
+      <label>Stok <input id="pStok" type="number" min="0" placeholder="10"></label>
+      <div><button type="submit" id="btnSimpan">Simpan produk</button>
+           <button type="button" class="ghost" id="btnBatal" hidden>Batal edit</button></div>
+      <ul class="errors" id="pError" aria-live="polite"></ul>
+    </form>
+  </section>
+  <section aria-labelledby="judulTabel">
+    <h2 id="judulTabel">Daftar produk</h2>
+    <input class="search" id="cari" type="search" placeholder="Cari nama atau kategori..." aria-label="Cari produk">
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Nama</th><th>Kategori</th><th>Harga</th><th>Stok</th><th>Status</th><th>Aksi</th></tr></thead>
+      <tbody id="tbodyProduk"></tbody>
+    </table></div>
+  </section>
+</main>
+<footer class="site-footer"><p>UAS Pemrograman Web 1 - Universitas Pamulang Kampus Serang</p></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="js/app.js"></script>
+</body></html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transaksi - SportPro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="transaksi">
+<header class="site-header">
+  <div class="brand">Sport<span>Pro</span></div>
+  <small>Toko Perlengkapan Olahraga</small>
+  <nav aria-label="Menu utama">
+    <a href="index.html" >Dashboard</a>
+    <a href="produk.html" >Produk &amp; Stok</a>
+    <a href="transaksi.html" class="active">Transaksi &amp; Laporan</a>
+  </nav>
+</header>
+<main>
+  <h1>Transaksi &amp; Laporan</h1>
+  <div class="grid-2">
+    <section class="panel" aria-labelledby="jTrx">
+      <h2 id="jTrx">Transaksi baru</h2>
+      <form id="formItem" novalidate>
+        <label>Produk <select id="tProduk"></select></label>
+        <label>Jumlah <input id="tQty" type="number" min="1" value="1"></label>
+        <div><button type="submit" class="ghost">Tambah ke keranjang</button></div>
+      </form>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Produk</th><th>Qty</th><th>Subtotal</th><th></th></tr></thead>
+        <tbody id="tbodyKeranjang"></tbody>
+      </table></div>
+      <p class="total">Total: <span id="totalKeranjang">Rp 0</span></p>
+      <form id="formBayar" novalidate>
+        <label>Nama pembeli <input id="tPembeli" type="text" placeholder="Nama pembeli"></label>
+        <div><button type="submit" class="accent">Selesaikan transaksi</button></div>
+        <ul class="errors" id="tError" aria-live="polite"></ul>
+      </form>
+    </section>
+    <section class="panel" aria-labelledby="jLap">
+      <h2 id="jLap">Laporan penjualan</h2>
+      <form id="formFilter" class="filter">
+        <label>Dari <input type="date" id="fDari"></label>
+        <label>Sampai <input type="date" id="fSampai"></label>
+        <div><button type="submit">Terapkan filter</button> <button type="button" class="ghost" id="btnReset">Reset</button></div>
+      </form>
+      <p>Jumlah transaksi: <b id="lTrx">0</b></p>
+      <p class="total">Pendapatan: <span id="lPendapatan">Rp 0</span></p>
+      <h3>Produk terlaris</h3>
+      <ol id="lTerlaris"></ol>
+    </section>
+  </div>
+  <section aria-labelledby="jRiwayat">
+    <h2 id="jRiwayat">Riwayat transaksi</h2>
+    <p><button type="button" class="danger small" id="btnHapusRiwayat">Hapus semua riwayat</button></p>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>No</th><th>Tanggal</th><th>Pembeli</th><th>Item</th><th>Total</th></tr></thead>
+      <tbody id="tbodyRiwayat"></tbody>
+    </table></div>
+  </section>
+</main>
+<footer class="site-footer"><p>UAS Pemrograman Web 1 - Universitas Pamulang Kampus Serang</p></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="js/app.js"></script>
+</body></html>
